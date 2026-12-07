@@ -18,5 +18,20 @@ public class ProfileValidator {
             return false;
         }
         return user.getSettings().getNotifications();
+
     }
+    public static String notificationLabel(User user) {
+    if (user == null
+            || user.getSettings() == null
+            || user.getSettings().getNotifications() == null) {
+        return "not set";
+    }
+
+    if (user.getSettings().getNotifications()) {
+        return "on";
+    }
+
+    return "off";
 }
+}
+
