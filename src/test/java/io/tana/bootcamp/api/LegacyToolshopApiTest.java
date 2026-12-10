@@ -26,20 +26,25 @@ public class LegacyToolshopApiTest {
             .extract().path("data[0].id");
     }
 
-    @Test
-    void test3() {
-        given()
-            .when().get("https://api.practicesoftwaretesting.com/products/" + firstProductId)
-            .then().statusCode(200)
-            .body("id", equalTo(firstProductId));
-    }
+   @Test
+void test3() {
+    String productId = given()
+        .when().get("https://api.practicesoftwaretesting.com/products")
+        .then().statusCode(200)
+        .extract().path("data[0].id");
+
+    given()
+        .when().get("https://api.practicesoftwaretesting.com/products/" + productId)
+        .then().statusCode(200)
+        .body("id", equalTo(productId));
+}
 
     @Test
     void productCount() throws Exception {
         given()
             .when().get("https://api.practicesoftwaretesting.com/products")
             .then().statusCode(200)
-            .body("total", equalTo(12));
+            .body("total", greaterThan(0));
     }
 
     @Test

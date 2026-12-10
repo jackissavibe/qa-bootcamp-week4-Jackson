@@ -21,6 +21,8 @@ class ToolshopApiTest {
             .get("/products")
         .then()
             .statusCode(200)
+            .body("data[0].name", notNullValue())
+            .body("data[0].price", notNullValue())
             .body("total", greaterThan(0));
     }
 
